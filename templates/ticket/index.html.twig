@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des tickets{% endblock %}
+
+{% block body %}
+    <h1>Liste des tickets</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Auteur</th>
+                <th>Description</th>
+                <th>Catégorie</th>
+                <th>État</th>
+                <th>Ouvert le</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+                <tr>
+                    <td>{{ ticket.id }}</td>
+                    <td>{{ ticket.auteur }}</td>
+                    <td>{{ ticket.description }}</td>
+                    <td>{{ ticket.categorie.nom }}</td>
+                    <td>{{ ticket.etat.nom }}</td>
+                    <td>{{ ticket.dateOuverture|date('d/m/Y à H:i') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">Aucun ticket enregistré.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
