@@ -5,6 +5,9 @@
 {% block body %}
     <h1>Liste des tickets</h1>
 
+{% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_ticket_new') }}">Créer un ticket</a>
+{% endif %}
     <table>
         <thead>
             <tr>
@@ -19,7 +22,11 @@
         <tbody>
             {% for ticket in tickets %}
                 <tr>
-                    <td>{{ ticket.id }}</td>
+                    <td>
+                        <a href="{{ path('app_ticket_show', {id: ticket.id}) }}">
+                            Voir le ticket n° {{ ticket.id }}
+                        </a>
+                    </td>
                     <td>{{ ticket.auteur }}</td>
                     <td>{{ ticket.description }}</td>
                     <td>{{ ticket.categorie.nom }}</td>

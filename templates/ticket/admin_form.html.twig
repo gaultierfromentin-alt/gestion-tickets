@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <h1>{{ titre }}</h1>
+
+    {{ form_start(formulaire) }}
+        {{ form_widget(formulaire) }}
+        <button type="submit">Enregistrer</button>
+    {{ form_end(formulaire) }}
+
+    <a href="{{ path('app_ticket_index') }}">Retour à la liste</a>
+{% endblock %}

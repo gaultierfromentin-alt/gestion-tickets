@@ -24,10 +24,10 @@ final class HomeController extends AbstractController
         $formulaire->handleRequest($request);
 
         if ($formulaire->isSubmitted() && $formulaire->isValid()) {
-            $etatNouveau = $etatRepository->findOneBy(['nom' => 'Nouveau']);
+            $etatNouveau = $etatRepository->findOneBy(['code' => 'nouveau']);
 
             if ($etatNouveau === null) {
-                throw new \LogicException('L’état Nouveau est absent de la base.');
+                throw new \LogicException('Aucun état avec le code « nouveau » dans la base.');
             }
 
             $ticket->setEtat($etatNouveau);

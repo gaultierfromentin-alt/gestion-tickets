@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégorie — {{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    <h1>Catégorie</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th scope="row">Identifiant</th>
+                <td>{{ categorie.id }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Nom</th>
+                <td>{{ categorie.nom }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_categorie_index') }}">Retour aux catégories</a>
+    <a href="{{ path('app_categorie_edit', {id: categorie.id}) }}">Modifier</a>
+{% endblock %}

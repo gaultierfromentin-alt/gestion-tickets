@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ticket n° {{ ticket.id }}{% endblock %}
+
+{% block body %}
+    <h1>Ticket n° {{ ticket.id }}</h1>
+
+    <dl>
+        <dt>Auteur</dt>
+        <dd>{{ ticket.auteur }}</dd>
+
+        <dt>Description</dt>
+        <dd>{{ ticket.description }}</dd>
+
+        <dt>Catégorie</dt>
+        <dd>{{ ticket.categorie.nom }}</dd>
+
+        <dt>État</dt>
+        <dd>{{ ticket.etat.nom }}</dd>
+
+        <dt>Date d’ouverture</dt>
+        <dd>{{ ticket.dateOuverture|date('d/m/Y à H:i') }}</dd>
+
+        <dt>Date de clôture</dt>
+        <dd>{{ ticket.dateCloture ? ticket.dateCloture|date('d/m/Y à H:i') : 'Non renseignée' }}</dd>
+
+        <dt>Responsable</dt>
+        <dd>{{ ticket.responsable ? ticket.responsable.nom : 'Non attribué' }}</dd>
+    </dl>
+
+    {% if formulaireEtat %}
+        {{ form_start(formulaireEtat) }}
+            {{ form_widget(formulaireEtat) }}
+            <button type="submit">Enregistrer l’état</button>
+        {{ form_end(formulaireEtat) }}
+    {% endif %}
+{% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_ticket_edit', {id: ticket.id}) }}">Modifier le ticket</a>
+{% endif %}
+    <a href="{{ path('app_ticket_index') }}">Retour à la liste</a>
+{% endblock %}
